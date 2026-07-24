@@ -3,9 +3,9 @@ using UnityEngine.AI;
 
 public enum SnailState {Normal, Cracked}
 
-public class KillerController : MonoBehaviour
+public class KillerSnailController : MonoBehaviour
 {
-    SnailState snailState = SnailState.Normal;
+    [SerializeField] SnailState snailState = SnailState.Normal;
     Timer recoveryTimer = new Timer { setTime = 30f };
 
     NavMeshAgent navMeshAgent;
@@ -16,7 +16,7 @@ public class KillerController : MonoBehaviour
 
     [SerializeField] float shortStun = 5f;
     [SerializeField] float longStun = 15f;
-    float currentStun;
+    public float currentStun;
 
     float destinationUpdateDelay = 0.2f;   
     float updateTimer = 0f;
@@ -52,7 +52,7 @@ public class KillerController : MonoBehaviour
         }
     }
 
-    void OnSnailDamaged()
+    public void OnSnailDamaged()
     {
         if (snailState == SnailState.Normal)
         {
@@ -69,11 +69,16 @@ public class KillerController : MonoBehaviour
         currentStun = (snailState == SnailState.Normal) ? shortStun : longStun;
     }
 
-    void OnCollisionEnter(Collision coll)
+    void OnTriggerEnter(Collider other)
     {
-        if (coll.gameObject.CompareTag("Player"))
+        if (other.CompareTag("Player"))
         {
             GameManager.instance.GameOver();
         }
+    }
+
+    public float GetSnailSpeed()
+    {
+        return navMeshAgent.speed;
     }
 }
