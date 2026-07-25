@@ -6,22 +6,31 @@ public enum SnailState {Normal, Cracked}
 public class KillerSnailController : MonoBehaviour
 {
     [SerializeField] SnailState snailState = SnailState.Normal;
-    Timer recoveryTimer = new Timer { setTime = 30f };
+    public SnailState CurrentState => snailState;  
 
     NavMeshAgent navMeshAgent;
     Transform playerTransform;
 
-    [SerializeField] float normalSpeed = 1f;
-    [SerializeField] float crackSpeed = 8f;
+    Timer recoveryTimer = new Timer { setTime = 30f };
 
+    [SerializeField] float normalSpeed = 1f;
+    [SerializeField] float crackSpeed = 15f;
+
+    [SerializeField] float normalAcceleration = 0.2f;
+    [SerializeField] float crackAcceleration = 5f;
+
+    [SerializeField] float normalAngularSpeed = 15f;
+    [SerializeField] float crackAngularSpeed = 90f;
+
+    Timer stunTimer = new Timer { setTime = 0f };
     [SerializeField] float shortStun = 5f;
     [SerializeField] float longStun = 15f;
-    public float currentStun;
+    bool isStunned;
 
     float destinationUpdateDelay = 0.2f;   
     float updateTimer = 0f;
 
-    bool isWeaponEnabled = true;
+    bool isTrailEnabled = true;
 
     void Awake()
     {
@@ -33,11 +42,17 @@ public class KillerSnailController : MonoBehaviour
     {
         playerTransform = GameObject.FindGameObjectWithTag("Player").GetComponent<Transform>();
         navMeshAgent.speed = normalSpeed;
-        currentStun = shortStun;
     }
 
     void Update()
     {
+        if (isStunned)
+        {
+            stunTimer.Tick(Time.deltaTime);
+            if (stunTimer.isTimerEnd()) isStunned = false;
+            return;
+        }
+
         updateTimer -= Time.deltaTime;
         if (updateTimer <= 0f)
         {
@@ -61,12 +76,23 @@ public class KillerSnailController : MonoBehaviour
         }
     }
 
+    public void OnSnailStunned(float resistance)
+    {
+        float duration = (snailState == SnailState.Normal ? shortStun : longStun);
+        stunTimer.setTime = duration * resistance;
+        stunTimer.Reset();
+        isStunned = true;
+    }
+
     void SetState(SnailState state)
     {
         snailState = state;
+
         navMeshAgent.speed = (state == SnailState.Normal) ? normalSpeed : crackSpeed;
-        isWeaponEnabled = (snailState == SnailState.Normal);
-        currentStun = (snailState == SnailState.Normal) ? shortStun : longStun;
+        navMeshAgent.acceleration = (state == SnailState.Normal) ? normalAcceleration : crackAcceleration;
+        navMeshAgent.angularSpeed = (state == SnailState.Normal) ? normalAngularSpeed : crackAngularSpeed;
+
+        isTrailEnabled = (snailState == SnailState.Normal);
     }
 
     void OnTriggerEnter(Collider other)

@@ -6,19 +6,23 @@ public class PlayerController : MonoBehaviour
     [SerializeField] Transform snailTransform;
     [SerializeField] KillerSnailController snailController;
 
+    Timer sleepTimer = new Timer { setTime = 5f };
+
     [SerializeField] float fatigue;
     float maxFatigue = 100f;
     float minSleepTimeForRecovery = 3f;
-    float maxSleepTime = 15f;
-
-    Timer sleepTimer = new Timer { setTime = 5f };
+    float maxSleepTime = 15f; 
 
     Rigidbody rb;
 
-    float currentSleepTime = 0f;
-    float moveSpeed = 10f;
+    float moveSpeed = 5f;
     float x, z;
 
+    [SerializeField] float slowMultiplier = 0.3f;
+    bool isSlowed;
+    public void SetIsSlowed(bool tf) => isSlowed = tf;
+
+    float currentSleepTime = 0f;
     bool isSleeping;
     public bool isExhausted => fatigue >= maxFatigue;
 
@@ -58,7 +62,8 @@ public class PlayerController : MonoBehaviour
         x = Input.GetAxis("Horizontal");
         z = Input.GetAxis("Vertical");
 
-        Vector3 velocity = new Vector3(x, 0, z) * moveSpeed;
+        float speed = isSlowed ? moveSpeed * slowMultiplier : moveSpeed;
+        Vector3 velocity = new Vector3(x, 0, z) * speed;
         rb.velocity = velocity;
     }
 
