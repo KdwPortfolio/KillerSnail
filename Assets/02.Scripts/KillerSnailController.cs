@@ -30,7 +30,6 @@ public class KillerSnailController : MonoBehaviour
     float destinationUpdateDelay = 0.2f;   
     float updateTimer = 0f;
 
-    bool isTrailEnabled = true;
 
     void Awake()
     {
@@ -76,7 +75,7 @@ public class KillerSnailController : MonoBehaviour
         }
     }
 
-    public void OnSnailStunned(float resistance)
+    public void StunSnail(float resistance)
     {
         float duration = (snailState == SnailState.Normal ? shortStun : longStun);
         stunTimer.setTime = duration * resistance;
@@ -91,8 +90,6 @@ public class KillerSnailController : MonoBehaviour
         navMeshAgent.speed = (state == SnailState.Normal) ? normalSpeed : crackSpeed;
         navMeshAgent.acceleration = (state == SnailState.Normal) ? normalAcceleration : crackAcceleration;
         navMeshAgent.angularSpeed = (state == SnailState.Normal) ? normalAngularSpeed : crackAngularSpeed;
-
-        isTrailEnabled = (snailState == SnailState.Normal);
     }
 
     void OnTriggerEnter(Collider other)

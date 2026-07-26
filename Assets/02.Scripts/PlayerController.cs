@@ -3,8 +3,15 @@ using UnityEngine;
 public class PlayerController : MonoBehaviour
 {
     [SerializeField] SleepDistance sleepDistance;
-    [SerializeField] Transform snailTransform;
+    [SerializeField] Item itemPrefab;
     [SerializeField] KillerSnailController snailController;
+
+    SnailKill snailKill;
+    Inventory inventory;
+
+    [SerializeField] Transform throwTransform;
+    [SerializeField] Transform snailTransform;
+    Vector3 lastMoveDirection = Vector3.forward;
 
     Timer sleepTimer = new Timer { setTime = 5f };
 
@@ -29,6 +36,8 @@ public class PlayerController : MonoBehaviour
     void Start()
     {
         rb = GetComponent<Rigidbody>();
+        snailKill = GetComponent<SnailKill>();
+        inventory = GetComponent<Inventory>();
     }
 
     void Update()
@@ -62,9 +71,20 @@ public class PlayerController : MonoBehaviour
         x = Input.GetAxis("Horizontal");
         z = Input.GetAxis("Vertical");
 
+        Vector3 inputDir = new Vector3(x, 0, z);
+        if (inputDir.sqrMagnitude > 0.01f)
+        {
+            lastMoveDirection = inputDir.normalized;
+            transform.forward = lastMoveDirection;
+        }
+
         float speed = isSlowed ? moveSpeed * slowMultiplier : moveSpeed;
-        Vector3 velocity = new Vector3(x, 0, z) * speed;
-        rb.velocity = velocity;
+        rb.velocity = inputDir * speed;
+
+        if (Input.GetKeyDown(KeyCode.Mouse0))
+        {
+            ThrowItem(ItemType.Salt); // 타입은 임시
+        }
     }
 
     void Sleep()
@@ -92,5 +112,15 @@ public class PlayerController : MonoBehaviour
         isSleeping = false;
         currentSleepTime = 0f;
         sleepTimer.Reset();
+    }
+
+    void ThrowItem(ItemType item)
+    {
+        if (!inventory.isHaving(item))
+            return;
+
+        Item selectedItem = Instantiate(itemPrefab, throwTransform.position, Quaternion.identity);
+        selectedItem.Throw(lastMoveDirection, item);
+        inventory.ItemUse(item);
     }
 }
