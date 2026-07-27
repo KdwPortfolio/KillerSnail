@@ -48,7 +48,11 @@ public class KillerSnailController : MonoBehaviour
         if (isStunned)
         {
             stunTimer.Tick(Time.deltaTime);
-            if (stunTimer.isTimerEnd()) isStunned = false;
+            if (stunTimer.isTimerEnd())
+            {
+                navMeshAgent.isStopped = false;
+                isStunned = false;
+            }
             return;
         }
 
@@ -80,6 +84,7 @@ public class KillerSnailController : MonoBehaviour
         float duration = (snailState == SnailState.Normal ? shortStun : longStun);
         stunTimer.setTime = duration * resistance;
         stunTimer.Reset();
+        navMeshAgent.isStopped = true;
         isStunned = true;
     }
 

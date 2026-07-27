@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public enum ItemType { Salt, Coffie, Alcohol }
+public enum ItemType { Salt, Coffee, Alcohol, Kill}
 
 public class ItemManager : MonoBehaviour
 {
@@ -14,7 +14,7 @@ public class ItemManager : MonoBehaviour
     {
         if (instance != null)
         {
-            Destroy(this);
+            Destroy(gameObject);
         }
         else
         {
@@ -31,6 +31,6 @@ public class ItemManager : MonoBehaviour
 
     public void AddResistance(ItemType item)
     {
-        useCounts[item] = useCounts.TryGetValue(item, out int cnt) ? cnt++ : 1;
+        useCounts[item] = useCounts.TryGetValue(item, out int cnt) ? cnt + 1 : 1;
     }
 }

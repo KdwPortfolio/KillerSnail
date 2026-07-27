@@ -42,15 +42,6 @@ public class PlayerController : MonoBehaviour
 
     void Update()
     {
-        Move();
-
-        if (isExhausted && !isSleeping)
-        {
-            Sleep();
-
-            // 기상 조건
-        }
-
         if (isSleeping)
         {
             Sleep();
@@ -59,6 +50,15 @@ public class PlayerController : MonoBehaviour
             if (Input.GetKeyDown(KeyCode.F))
             {
                 WakeUp();
+            }
+        }
+        else
+        {
+            Move();
+
+            if (isExhausted)
+            {
+                StartSleep();
             }
         }
     }
@@ -87,10 +87,19 @@ public class PlayerController : MonoBehaviour
         }
     }
 
+    void StartSleep()
+    {
+        isSleeping = true;
+        currentSleepTime = 0f;
+        rb.velocity = Vector3.zero;
+
+        float distance = Vector3.Distance(transform.position, snailTransform.position);
+        sleepDistance.OnSleepBegin(distance);
+    }
+
     void Sleep()
     {
         currentSleepTime += Time.deltaTime;
-        sleepTimer.Tick(Time.deltaTime);
         sleepDistance.Tick(Time.deltaTime);
 
         // 시간 배율 적용 코드
@@ -105,7 +114,7 @@ public class PlayerController : MonoBehaviour
     {
         if (currentSleepTime >= minSleepTimeForRecovery)
         {
-            float recoverRatio = Mathf.Clamp01(currentSleepTime - minSleepTimeForRecovery) / (maxSleepTime - minSleepTimeForRecovery);
+            float recoverRatio = Mathf.Clamp01((currentSleepTime - minSleepTimeForRecovery) / (maxSleepTime - minSleepTimeForRecovery));
             fatigue = Mathf.Lerp(fatigue, 0f, recoverRatio);
         }
 

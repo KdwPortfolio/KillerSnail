@@ -1,5 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class Item : MonoBehaviour
@@ -14,7 +12,7 @@ public class Item : MonoBehaviour
 
     void Update()
     {
-        transform.position = direction * speed * Time.deltaTime;
+        transform.position += direction * speed * Time.deltaTime;
 
         if (Vector3.Distance(startPos, transform.position) >= maxDistance)
         {
@@ -38,7 +36,7 @@ public class Item : MonoBehaviour
             ItemManager.instance.AddResistance(itemType);
             Destroy(gameObject);
         }
-        else
+        else if (other.CompareTag("Wall"))
         {
             Destroy(gameObject);
         }      
