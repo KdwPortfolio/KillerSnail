@@ -4,7 +4,7 @@ public class SnailKill : MonoBehaviour
 {
     [SerializeField] Timer focusTimer = new Timer { setTime = 2f };
     bool isFocusing;
-
+    public bool IsFocusing => isFocusing;
     public bool CanUse(SnailState snailState, bool hasItem)
         => snailState == SnailState.Cracked && hasItem;
 

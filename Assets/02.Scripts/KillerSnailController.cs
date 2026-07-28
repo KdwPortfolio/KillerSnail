@@ -15,6 +15,8 @@ public class KillerSnailController : MonoBehaviour
 
     [SerializeField] float normalSpeed = 1f;
     [SerializeField] float crackSpeed = 15f;
+    [SerializeField] float sleepMultiplier = 5f;
+    bool isPlayerSleeping;
 
     [SerializeField] float normalAcceleration = 0.2f;
     [SerializeField] float crackAcceleration = 5f;
@@ -40,7 +42,7 @@ public class KillerSnailController : MonoBehaviour
     void Start()
     {
         playerTransform = GameObject.FindGameObjectWithTag("Player").GetComponent<Transform>();
-        navMeshAgent.speed = normalSpeed;
+        SetSnailSpeed();
     }
 
     void Update()
@@ -70,7 +72,7 @@ public class KillerSnailController : MonoBehaviour
         }
     }
 
-    public void OnSnailDamaged()
+    public void OnShellDamaged()
     {
         if (snailState == SnailState.Normal)
         {
@@ -78,23 +80,42 @@ public class KillerSnailController : MonoBehaviour
             recoveryTimer.Reset();
         }
     }
+    
 
     public void StunSnail(float resistance)
     {
         float duration = (snailState == SnailState.Normal ? shortStun : longStun);
         stunTimer.setTime = duration * resistance;
         stunTimer.Reset();
+        
         navMeshAgent.isStopped = true;
+        navMeshAgent.velocity = Vector3.zero;
         isStunned = true;
+    }
+
+    public void SetSleepMultiplier(bool tf)
+    {
+        isPlayerSleeping = tf;
+        SetSnailSpeed();
     }
 
     void SetState(SnailState state)
     {
         snailState = state;
+        SetSnailSpeed();
+    }
 
-        navMeshAgent.speed = (state == SnailState.Normal) ? normalSpeed : crackSpeed;
-        navMeshAgent.acceleration = (state == SnailState.Normal) ? normalAcceleration : crackAcceleration;
-        navMeshAgent.angularSpeed = (state == SnailState.Normal) ? normalAngularSpeed : crackAngularSpeed;
+    void SetSnailSpeed()
+    {
+        float multiplier = isPlayerSleeping ? sleepMultiplier : 1f;
+
+        float baseSpeed = (snailState == SnailState.Normal) ? normalSpeed : crackSpeed; 
+        float baseAccel = (snailState == SnailState.Normal) ? normalAcceleration : crackAcceleration;
+        float baseAngular = (snailState == SnailState.Normal) ? normalAngularSpeed : crackAngularSpeed;
+
+        navMeshAgent.speed = multiplier * baseSpeed;
+        navMeshAgent.acceleration = multiplier * baseAccel;
+        navMeshAgent.angularSpeed = multiplier * baseAngular;
     }
 
     void OnTriggerEnter(Collider other)

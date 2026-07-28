@@ -8,7 +8,7 @@ public class Trap : MonoBehaviour
     {
         if (other.CompareTag("KillerSnail"))
         {
-            other.GetComponent<KillerSnailController>().OnSnailDamaged();
+            other.GetComponent<KillerSnailController>().OnShellDamaged();
         }
     }
 }

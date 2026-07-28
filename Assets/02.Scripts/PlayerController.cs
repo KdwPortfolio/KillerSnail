@@ -2,23 +2,21 @@ using UnityEngine;
 
 public class PlayerController : MonoBehaviour
 {
-    [SerializeField] SleepDistance sleepDistance;
     [SerializeField] Item itemPrefab;
     [SerializeField] KillerSnailController snailController;
-
     SnailKill snailKill;
     Inventory inventory;
+
+    ItemType selectedItem = ItemType.Salt;
 
     [SerializeField] Transform throwTransform;
     [SerializeField] Transform snailTransform;
     Vector3 lastMoveDirection = Vector3.forward;
 
-    Timer sleepTimer = new Timer { setTime = 5f };
-
     [SerializeField] float fatigue;
+    [SerializeField] float fatigueIncreaseRate = 2f;
     float maxFatigue = 100f;
-    float minSleepTimeForRecovery = 3f;
-    float maxSleepTime = 15f; 
+    float minFatigueToSleep = 50f;
 
     Rigidbody rb;
 
@@ -29,8 +27,15 @@ public class PlayerController : MonoBehaviour
     bool isSlowed;
     public void SetIsSlowed(bool tf) => isSlowed = tf;
 
+    [SerializeField] float wakeUpCooldown = 5f;
+    float wakeUpCooldownTimer = 0f;
+
     float currentSleepTime = 0f;
+    float fullSleepTime = 10f;
     bool isSleeping;
+
+    float killItemRange = 3f;
+
     public bool isExhausted => fatigue >= maxFatigue;
 
     void Start()
@@ -54,9 +59,24 @@ public class PlayerController : MonoBehaviour
         }
         else
         {
+            SelectItem();
             Move();
+            AddFatigue();
+            KillItem();
+
+            if (snailKill.IsFocusing) return;
+
+            if (wakeUpCooldownTimer > 0f)
+            {
+                wakeUpCooldownTimer -= Time.deltaTime;
+                return;
+            }    
 
             if (isExhausted)
+            {
+                StartSleep();
+            }
+            else if (fatigue >= minFatigueToSleep && Input.GetKeyDown(KeyCode.F))
             {
                 StartSleep();
             }
@@ -65,7 +85,7 @@ public class PlayerController : MonoBehaviour
 
     void Move()
     {
-        if (isExhausted || isSleeping)
+        if (isExhausted || isSleeping || snailKill.IsFocusing)
             return;
 
         x = Input.GetAxis("Horizontal");
@@ -83,8 +103,14 @@ public class PlayerController : MonoBehaviour
 
         if (Input.GetKeyDown(KeyCode.Mouse0))
         {
-            ThrowItem(ItemType.Salt); // 타입은 임시
+            ThrowItem(selectedItem);
         }
+    }
+
+    void AddFatigue()
+    {
+        fatigue += fatigueIncreaseRate * Time.deltaTime;
+        fatigue = Mathf.Min(fatigue, maxFatigue);
     }
 
     void StartSleep()
@@ -92,35 +118,30 @@ public class PlayerController : MonoBehaviour
         isSleeping = true;
         currentSleepTime = 0f;
         rb.velocity = Vector3.zero;
-
-        float distance = Vector3.Distance(transform.position, snailTransform.position);
-        sleepDistance.OnSleepBegin(distance);
+        snailController.SetSleepMultiplier(true);
     }
 
     void Sleep()
     {
         currentSleepTime += Time.deltaTime;
-        sleepDistance.Tick(Time.deltaTime);
-
-        // 시간 배율 적용 코드
-
-        if (sleepDistance.CurrentDistance <= 0)
-        {
-            GameManager.instance.GameOver();
-        }
     }
 
     public void WakeUp()
     {
-        if (currentSleepTime >= minSleepTimeForRecovery)
-        {
-            float recoverRatio = Mathf.Clamp01((currentSleepTime - minSleepTimeForRecovery) / (maxSleepTime - minSleepTimeForRecovery));
-            fatigue = Mathf.Lerp(fatigue, 0f, recoverRatio);
-        }
+        float recoverRatio = Mathf.Clamp01(currentSleepTime / fullSleepTime);
+        fatigue = Mathf.Lerp(fatigue, 0f, recoverRatio);
 
+        snailController.SetSleepMultiplier(false);
         isSleeping = false;
         currentSleepTime = 0f;
-        sleepTimer.Reset();
+        wakeUpCooldownTimer = wakeUpCooldown;
+    }
+
+    void SelectItem()
+    {
+        if (Input.GetKeyDown(KeyCode.Alpha1)) selectedItem = ItemType.Salt;
+        if (Input.GetKeyDown(KeyCode.Alpha2)) selectedItem = ItemType.Coffee;
+        if (Input.GetKeyDown(KeyCode.Alpha3)) selectedItem = ItemType.Alcohol;
     }
 
     void ThrowItem(ItemType item)
@@ -131,5 +152,24 @@ public class PlayerController : MonoBehaviour
         Item selectedItem = Instantiate(itemPrefab, throwTransform.position, Quaternion.identity);
         selectedItem.Throw(lastMoveDirection, item);
         inventory.ItemUse(item);
+    }
+
+    void KillItem()
+    {
+        if (isExhausted || isSleeping || snailKill.IsFocusing)
+            return;
+
+        if (Input.GetKeyDown(KeyCode.Return))
+        {
+            float distance = Vector3.Distance(transform.position, snailTransform.position);
+            bool isInRange = distance <= killItemRange;
+            bool isHavingItem = inventory.isHaving(ItemType.Kill);
+
+            if (isInRange && snailKill.CanUse(snailController.CurrentState, isHavingItem))
+            {
+                inventory.ItemUse(ItemType.Kill);
+                snailKill.StartFocus();
+            }
+        }
     }
 }

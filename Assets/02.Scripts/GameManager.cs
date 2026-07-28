@@ -5,7 +5,7 @@ public class GameManager : MonoBehaviour
 {
     public static GameManager instance;
     bool isGameOver = false;
-
+    bool isVictory = false;
     void Awake()
     {
         if (instance != null)
@@ -36,6 +36,12 @@ public class GameManager : MonoBehaviour
 
     public void KilledSnail()
     {
-        // 달팽이 사망 시 코드
+        if (isGameOver || isVictory)
+            return;
+
+        Time.timeScale = 0f;
+        isVictory = true;
+        Debug.Log("게임 클리어 (R로 재시작)");
+        // 승리 컷씬
     }
 }

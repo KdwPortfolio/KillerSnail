@@ -5,11 +5,19 @@ public class Inventory : MonoBehaviour
 {
     Dictionary<ItemType, int> counts = new Dictionary<ItemType, int>();
 
+    [SerializeField] int maxHoldPerItem = 3;
+
     public bool isHaving(ItemType item) => counts.TryGetValue(item, out int cnt) && cnt > 0;
 
-    public void ItemAdd(ItemType item)
+    public bool ItemAdd(ItemType item)
     {
-        counts[item] = counts.TryGetValue(item, out int cnt) ? cnt + 1 : 1;
+        int cnt = counts.TryGetValue(item, out int c) ? c : 0;
+
+        if (cnt >= maxHoldPerItem)
+            return false;
+
+        counts[item] = cnt + 1;
+        return true;
     }
 
     public void ItemUse(ItemType item)

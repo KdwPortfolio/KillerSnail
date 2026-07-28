@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 6248338985048779157}
   - component: {fileID: 2058512851202875742}
   - component: {fileID: 9163693615035496123}
-  - component: {fileID: 3767060339794313836}
+  - component: {fileID: 6213205432958596182}
   m_Layer: 0
   m_Name: PreItem
   m_TagString: Untagged
@@ -106,7 +106,7 @@ SphereCollider:
   serializedVersion: 3
   m_Radius: 0.5
   m_Center: {x: 0, y: 0, z: 0}
---- !u!114 &3767060339794313836
+--- !u!114 &6213205432958596182
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
