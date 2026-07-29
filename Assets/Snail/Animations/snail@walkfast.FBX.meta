@@ -1,0 +1,423 @@
+fileFormatVersion: 2
+guid: b8f808deae2b3a949a2aacf41fc1197e
+timeCreated: 1518961369
+licenseType: Store
+ModelImporter:
+  serializedVersion: 19
+  fileIDToRecycleName:
+    100000: Body_mesh
+    100002: Eye_l_mesh
+    100004: Eye_r_mesh
+    100006: Eyelid_Lower_l_mesh
+    100008: Eyelid_Lower_r_mesh
+    100010: Helix001
+    100012: Line001
+    100014: Shell_mesh
+    100016: //RootNode
+    100018: snail_Head-nub_bone
+    100020: snail_Head_bone
+    100022: snail_Head_ctrl
+    100024: snail_l_Eye-nub_bone
+    100026: snail_l_Eye_bone
+    100028: snail_l_Eye_ctrl
+    100030: snail_l_EyelidLow-nub_bone
+    100032: snail_l_EyelidLow_bone
+    100034: snail_l_EyelidUp-nub_bone
+    100036: snail_l_EyelidUp_bone
+    100038: snail_l_Tentacle-nub_bone
+    100040: snail_l_Tentacle1_bone
+    100042: snail_l_Tentacle1_ctrl
+    100044: snail_l_Tentacle2_bone
+    100046: snail_l_Tentacle2_ctrl
+    100048: snail_l_Tentacle3_bone
+    100050: snail_l_Tentacle3_ctrl
+    100052: snail_l_Tentacle4_bone
+    100054: snail_l_Tentacle4_ctrl
+    100056: snail_l_Tentacle5_bone
+    100058: snail_l_Tentacle5_ctrl
+    100060: snail_l_Tentacle6_bone
+    100062: snail_l_Tentacle6_ctrl
+    100064: snail_l_Tentacle7_bone
+    100066: snail_l_Tentacle7_ctrl
+    100068: snail_Main_ctrl
+    100070: snail_Pelvis_bone
+    100072: snail_Pelvis_ctrl
+    100074: snail_r_Eye-nub_bone
+    100076: snail_r_Eye_bone
+    100078: snail_r_Eye_ctrl
+    100080: snail_r_EyelidLow-nub_bone
+    100082: snail_r_EyelidLow_bone
+    100084: snail_r_EyelidUp-nub_bone
+    100086: snail_r_EyelidUp_bone
+    100088: snail_r_Tentacle-nub_bone
+    100090: snail_r_Tentacle1_bone
+    100092: snail_r_Tentacle1_ctrl
+    100094: snail_r_Tentacle2_bone
+    100096: snail_r_Tentacle2_ctrl
+    100098: snail_r_Tentacle3_bone
+    100100: snail_r_Tentacle3_ctrl
+    100102: snail_r_Tentacle4_bone
+    100104: snail_r_Tentacle4_ctrl
+    100106: snail_r_Tentacle5_bone
+    100108: snail_r_Tentacle5_ctrl
+    100110: snail_r_Tentacle6_bone
+    100112: snail_r_Tentacle6_ctrl
+    100114: snail_r_Tentacle7_bone
+    100116: snail_r_Tentacle7_ctrl
+    100118: snail_Spine1_bone
+    100120: snail_Spine1_ctrl
+    100122: snail_Spine2_bone
+    100124: snail_Spine2_ctrl
+    100126: snail_Spine3_bone
+    100128: snail_Spine3_ctrl
+    100130: snail_Spine4_bone
+    100132: snail_Spine4_ctrl
+    100134: snail_Spine5_bone
+    100136: snail_Spine5_ctrl
+    100138: snail_Spine6_bone
+    100140: snail_Spine6_ctrl
+    100142: snail_Spine7_bone
+    100144: snail_Spine7_ctrl
+    100146: snail_Tail-nub_bone
+    100148: snail_Tail_bone
+    100150: snail_Tail_ctrl
+    400000: Body_mesh
+    400002: Eye_l_mesh
+    400004: Eye_r_mesh
+    400006: Eyelid_Lower_l_mesh
+    400008: Eyelid_Lower_r_mesh
+    400010: Helix001
+    400012: Line001
+    400014: Shell_mesh
+    400016: //RootNode
+    400018: snail_Head-nub_bone
+    400020: snail_Head_bone
+    400022: snail_Head_ctrl
+    400024: snail_l_Eye-nub_bone
+    400026: snail_l_Eye_bone
+    400028: snail_l_Eye_ctrl
+    400030: snail_l_EyelidLow-nub_bone
+    400032: snail_l_EyelidLow_bone
+    400034: snail_l_EyelidUp-nub_bone
+    400036: snail_l_EyelidUp_bone
+    400038: snail_l_Tentacle-nub_bone
+    400040: snail_l_Tentacle1_bone
+    400042: snail_l_Tentacle1_ctrl
+    400044: snail_l_Tentacle2_bone
+    400046: snail_l_Tentacle2_ctrl
+    400048: snail_l_Tentacle3_bone
+    400050: snail_l_Tentacle3_ctrl
+    400052: snail_l_Tentacle4_bone
+    400054: snail_l_Tentacle4_ctrl
+    400056: snail_l_Tentacle5_bone
+    400058: snail_l_Tentacle5_ctrl
+    400060: snail_l_Tentacle6_bone
+    400062: snail_l_Tentacle6_ctrl
+    400064: snail_l_Tentacle7_bone
+    400066: snail_l_Tentacle7_ctrl
+    400068: snail_Main_ctrl
+    400070: snail_Pelvis_bone
+    400072: snail_Pelvis_ctrl
+    400074: snail_r_Eye-nub_bone
+    400076: snail_r_Eye_bone
+    400078: snail_r_Eye_ctrl
+    400080: snail_r_EyelidLow-nub_bone
+    400082: snail_r_EyelidLow_bone
+    400084: snail_r_EyelidUp-nub_bone
+    400086: snail_r_EyelidUp_bone
+    400088: snail_r_Tentacle-nub_bone
+    400090: snail_r_Tentacle1_bone
+    400092: snail_r_Tentacle1_ctrl
+    400094: snail_r_Tentacle2_bone
+    400096: snail_r_Tentacle2_ctrl
+    400098: snail_r_Tentacle3_bone
+    400100: snail_r_Tentacle3_ctrl
+    400102: snail_r_Tentacle4_bone
+    400104: snail_r_Tentacle4_ctrl
+    400106: snail_r_Tentacle5_bone
+    400108: snail_r_Tentacle5_ctrl
+    400110: snail_r_Tentacle6_bone
+    400112: snail_r_Tentacle6_ctrl
+    400114: snail_r_Tentacle7_bone
+    400116: snail_r_Tentacle7_ctrl
+    400118: snail_Spine1_bone
+    400120: snail_Spine1_ctrl
+    400122: snail_Spine2_bone
+    400124: snail_Spine2_ctrl
+    400126: snail_Spine3_bone
+    400128: snail_Spine3_ctrl
+    400130: snail_Spine4_bone
+    400132: snail_Spine4_ctrl
+    400134: snail_Spine5_bone
+    400136: snail_Spine5_ctrl
+    400138: snail_Spine6_bone
+    400140: snail_Spine6_ctrl
+    400142: snail_Spine7_bone
+    400144: snail_Spine7_ctrl
+    400146: snail_Tail-nub_bone
+    400148: snail_Tail_bone
+    400150: snail_Tail_ctrl
+    2300000: snail_l_Eye_ctrl
+    2300002: snail_r_Eye_ctrl
+    3300000: snail_l_Eye_ctrl
+    3300002: snail_r_Eye_ctrl
+    4300000: Shell_mesh
+    4300002: Body_mesh
+    4300004: Eye_l_mesh
+    4300006: Eyelid_Lower_l_mesh
+    4300008: Eyelid_Lower_r_mesh
+    4300010: Eye_r_mesh
+    4300012: snail_r_Eye_ctrl
+    4300014: snail_l_Eye_ctrl
+    7400000: walkfast
+    9500000: //RootNode
+    13700000: Body_mesh
+    13700002: Eye_l_mesh
+    13700004: Eye_r_mesh
+    13700006: Eyelid_Lower_l_mesh
+    13700008: Eyelid_Lower_r_mesh
+    13700010: Shell_mesh
+  materials:
+    importMaterials: 1
+    materialName: 0
+    materialSearch: 1
+  animations:
+    legacyGenerateAnimations: 4
+    bakeSimulation: 0
+    resampleRotations: 1
+    optimizeGameObjects: 0
+    motionNodeName: 
+    animationImportErrors: 
+    animationImportWarnings: 
+    animationRetargetingWarnings: 
+    animationDoRetargetingWarnings: 0
+    animationCompression: 1
+    animationRotationError: 0.5
+    animationPositionError: 0.5
+    animationScaleError: 0.5
+    animationWrapMode: 0
+    extraExposedTransformPaths: []
+    clipAnimations:
+    - serializedVersion: 16
+      name: walkfast
+      takeName: Take 001
+      firstFrame: 0
+      lastFrame: 40
+      wrapMode: 0
+      orientationOffsetY: 0
+      level: 0
+      cycleOffset: 0
+      loop: 0
+      hasAdditiveReferencePose: 0
+      loopTime: 1
+      loopBlend: 1
+      loopBlendOrientation: 0
+      loopBlendPositionY: 1
+      loopBlendPositionXZ: 0
+      keepOriginalOrientation: 0
+      keepOriginalPositionY: 1
+      keepOriginalPositionXZ: 0
+      heightFromFeet: 0
+      mirror: 0
+      bodyMask: 01000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000
+      curves: []
+      events: []
+      transformMask:
+      - path: 
+        weight: 1
+      - path: Body_mesh
+        weight: 1
+      - path: Eye_l_mesh
+        weight: 1
+      - path: Eye_r_mesh
+        weight: 1
+      - path: Eyelid_Lower_l_mesh
+        weight: 1
+      - path: Eyelid_Lower_r_mesh
+        weight: 1
+      - path: Helix001
+        weight: 1
+      - path: Line001
+        weight: 1
+      - path: Shell_mesh
+        weight: 1
+      - path: snail_Main_ctrl
+        weight: 1
+      - path: snail_Main_ctrl/snail_Pelvis_ctrl
+        weight: 1
+      - path: snail_Main_ctrl/snail_Pelvis_ctrl/snail_Spine1_ctrl
+        weight: 1
+      - path: snail_Main_ctrl/snail_Pelvis_ctrl/snail_Spine1_ctrl/snail_Spine2_ctrl
+        weight: 1
+      - path: snail_Main_ctrl/snail_Pelvis_ctrl/snail_Spine1_ctrl/snail_Spine2_ctrl/snail_Spine3_ctrl
+        weight: 1
+      - path: snail_Main_ctrl/snail_Pelvis_ctrl/snail_Spine1_ctrl/snail_Spine2_ctrl/snail_Spine3_ctrl/snail_Spine4_ctrl
+        weight: 1
+      - path: snail_Main_ctrl/snail_Pelvis_ctrl/snail_Spine1_ctrl/snail_Spine2_ctrl/snail_Spine3_ctrl/snail_Spine4_ctrl/snail_Spine5_ctrl
+        weight: 1
+      - path: snail_Main_ctrl/snail_Pelvis_ctrl/snail_Spine1_ctrl/snail_Spine2_ctrl/snail_Spine3_ctrl/snail_Spine4_ctrl/snail_Spine5_ctrl/snail_Spine6_ctrl
+        weight: 1
+      - path: snail_Main_ctrl/snail_Pelvis_ctrl/snail_Spine1_ctrl/snail_Spine2_ctrl/snail_Spine3_ctrl/snail_Spine4_ctrl/snail_Spine5_ctrl/snail_Spine6_ctrl/snail_Spine7_ctrl
+        weight: 1
+      - path: snail_Main_ctrl/snail_Pelvis_ctrl/snail_Spine1_ctrl/snail_Spine2_ctrl/snail_Spine3_ctrl/snail_Spine4_ctrl/snail_Spine5_ctrl/snail_Spine6_ctrl/snail_Spine7_ctrl/snail_Head_ctrl
+        weight: 1
+      - path: snail_Main_ctrl/snail_Pelvis_ctrl/snail_Spine1_ctrl/snail_Spine2_ctrl/snail_Spine3_ctrl/snail_Spine4_ctrl/snail_Spine5_ctrl/snail_Spine6_ctrl/snail_Spine7_ctrl/snail_Head_ctrl/snail_l_Tentacle1_ctrl
+        weight: 1
+      - path: snail_Main_ctrl/snail_Pelvis_ctrl/snail_Spine1_ctrl/snail_Spine2_ctrl/snail_Spine3_ctrl/snail_Spine4_ctrl/snail_Spine5_ctrl/snail_Spine6_ctrl/snail_Spine7_ctrl/snail_Head_ctrl/snail_l_Tentacle1_ctrl/snail_l_Tentacle2_ctrl
+        weight: 1
+      - path: snail_Main_ctrl/snail_Pelvis_ctrl/snail_Spine1_ctrl/snail_Spine2_ctrl/snail_Spine3_ctrl/snail_Spine4_ctrl/snail_Spine5_ctrl/snail_Spine6_ctrl/snail_Spine7_ctrl/snail_Head_ctrl/snail_l_Tentacle1_ctrl/snail_l_Tentacle2_ctrl/snail_l_Tentacle3_ctrl
+        weight: 1
+      - path: snail_Main_ctrl/snail_Pelvis_ctrl/snail_Spine1_ctrl/snail_Spine2_ctrl/snail_Spine3_ctrl/snail_Spine4_ctrl/snail_Spine5_ctrl/snail_Spine6_ctrl/snail_Spine7_ctrl/snail_Head_ctrl/snail_l_Tentacle1_ctrl/snail_l_Tentacle2_ctrl/snail_l_Tentacle3_ctrl/snail_l_Tentacle4_ctrl
+        weight: 1
+      - path: snail_Main_ctrl/snail_Pelvis_ctrl/snail_Spine1_ctrl/snail_Spine2_ctrl/snail_Spine3_ctrl/snail_Spine4_ctrl/snail_Spine5_ctrl/snail_Spine6_ctrl/snail_Spine7_ctrl/snail_Head_ctrl/snail_l_Tentacle1_ctrl/snail_l_Tentacle2_ctrl/snail_l_Tentacle3_ctrl/snail_l_Tentacle4_ctrl/snail_l_Tentacle5_ctrl
+        weight: 1
+      - path: snail_Main_ctrl/snail_Pelvis_ctrl/snail_Spine1_ctrl/snail_Spine2_ctrl/snail_Spine3_ctrl/snail_Spine4_ctrl/snail_Spine5_ctrl/snail_Spine6_ctrl/snail_Spine7_ctrl/snail_Head_ctrl/snail_l_Tentacle1_ctrl/snail_l_Tentacle2_ctrl/snail_l_Tentacle3_ctrl/snail_l_Tentacle4_ctrl/snail_l_Tentacle5_ctrl/snail_l_Tentacle6_ctrl
+        weight: 1
+      - path: snail_Main_ctrl/snail_Pelvis_ctrl/snail_Spine1_ctrl/snail_Spine2_ctrl/snail_Spine3_ctrl/snail_Spine4_ctrl/snail_Spine5_ctrl/snail_Spine6_ctrl/snail_Spine7_ctrl/snail_Head_ctrl/snail_l_Tentacle1_ctrl/snail_l_Tentacle2_ctrl/snail_l_Tentacle3_ctrl/snail_l_Tentacle4_ctrl/snail_l_Tentacle5_ctrl/snail_l_Tentacle6_ctrl/snail_l_Tentacle7_ctrl
+        weight: 1
+      - path: snail_Main_ctrl/snail_Pelvis_ctrl/snail_Spine1_ctrl/snail_Spine2_ctrl/snail_Spine3_ctrl/snail_Spine4_ctrl/snail_Spine5_ctrl/snail_Spine6_ctrl/snail_Spine7_ctrl/snail_Head_ctrl/snail_l_Tentacle1_ctrl/snail_l_Tentacle2_ctrl/snail_l_Tentacle3_ctrl/snail_l_Tentacle4_ctrl/snail_l_Tentacle5_ctrl/snail_l_Tentacle6_ctrl/snail_l_Tentacle7_ctrl/snail_l_Eye_ctrl
+        weight: 1
+      - path: snail_Main_ctrl/snail_Pelvis_ctrl/snail_Spine1_ctrl/snail_Spine2_ctrl/snail_Spine3_ctrl/snail_Spine4_ctrl/snail_Spine5_ctrl/snail_Spine6_ctrl/snail_Spine7_ctrl/snail_Head_ctrl/snail_r_Tentacle1_ctrl
+        weight: 1
+      - path: snail_Main_ctrl/snail_Pelvis_ctrl/snail_Spine1_ctrl/snail_Spine2_ctrl/snail_Spine3_ctrl/snail_Spine4_ctrl/snail_Spine5_ctrl/snail_Spine6_ctrl/snail_Spine7_ctrl/snail_Head_ctrl/snail_r_Tentacle1_ctrl/snail_r_Tentacle2_ctrl
+        weight: 1
+      - path: snail_Main_ctrl/snail_Pelvis_ctrl/snail_Spine1_ctrl/snail_Spine2_ctrl/snail_Spine3_ctrl/snail_Spine4_ctrl/snail_Spine5_ctrl/snail_Spine6_ctrl/snail_Spine7_ctrl/snail_Head_ctrl/snail_r_Tentacle1_ctrl/snail_r_Tentacle2_ctrl/snail_r_Tentacle3_ctrl
+        weight: 1
+      - path: snail_Main_ctrl/snail_Pelvis_ctrl/snail_Spine1_ctrl/snail_Spine2_ctrl/snail_Spine3_ctrl/snail_Spine4_ctrl/snail_Spine5_ctrl/snail_Spine6_ctrl/snail_Spine7_ctrl/snail_Head_ctrl/snail_r_Tentacle1_ctrl/snail_r_Tentacle2_ctrl/snail_r_Tentacle3_ctrl/snail_r_Tentacle4_ctrl
+        weight: 1
+      - path: snail_Main_ctrl/snail_Pelvis_ctrl/snail_Spine1_ctrl/snail_Spine2_ctrl/snail_Spine3_ctrl/snail_Spine4_ctrl/snail_Spine5_ctrl/snail_Spine6_ctrl/snail_Spine7_ctrl/snail_Head_ctrl/snail_r_Tentacle1_ctrl/snail_r_Tentacle2_ctrl/snail_r_Tentacle3_ctrl/snail_r_Tentacle4_ctrl/snail_r_Tentacle5_ctrl
+        weight: 1
+      - path: snail_Main_ctrl/snail_Pelvis_ctrl/snail_Spine1_ctrl/snail_Spine2_ctrl/snail_Spine3_ctrl/snail_Spine4_ctrl/snail_Spine5_ctrl/snail_Spine6_ctrl/snail_Spine7_ctrl/snail_Head_ctrl/snail_r_Tentacle1_ctrl/snail_r_Tentacle2_ctrl/snail_r_Tentacle3_ctrl/snail_r_Tentacle4_ctrl/snail_r_Tentacle5_ctrl/snail_r_Tentacle6_ctrl
+        weight: 1
+      - path: snail_Main_ctrl/snail_Pelvis_ctrl/snail_Spine1_ctrl/snail_Spine2_ctrl/snail_Spine3_ctrl/snail_Spine4_ctrl/snail_Spine5_ctrl/snail_Spine6_ctrl/snail_Spine7_ctrl/snail_Head_ctrl/snail_r_Tentacle1_ctrl/snail_r_Tentacle2_ctrl/snail_r_Tentacle3_ctrl/snail_r_Tentacle4_ctrl/snail_r_Tentacle5_ctrl/snail_r_Tentacle6_ctrl/snail_r_Tentacle7_ctrl
+        weight: 1
+      - path: snail_Main_ctrl/snail_Pelvis_ctrl/snail_Spine1_ctrl/snail_Spine2_ctrl/snail_Spine3_ctrl/snail_Spine4_ctrl/snail_Spine5_ctrl/snail_Spine6_ctrl/snail_Spine7_ctrl/snail_Head_ctrl/snail_r_Tentacle1_ctrl/snail_r_Tentacle2_ctrl/snail_r_Tentacle3_ctrl/snail_r_Tentacle4_ctrl/snail_r_Tentacle5_ctrl/snail_r_Tentacle6_ctrl/snail_r_Tentacle7_ctrl/snail_r_Eye_ctrl
+        weight: 1
+      - path: snail_Main_ctrl/snail_Pelvis_ctrl/snail_Tail_ctrl
+        weight: 1
+      - path: snail_Pelvis_bone
+        weight: 1
+      - path: snail_Pelvis_bone/snail_Spine1_bone
+        weight: 1
+      - path: snail_Pelvis_bone/snail_Spine1_bone/snail_Spine2_bone
+        weight: 1
+      - path: snail_Pelvis_bone/snail_Spine1_bone/snail_Spine2_bone/snail_Spine3_bone
+        weight: 1
+      - path: snail_Pelvis_bone/snail_Spine1_bone/snail_Spine2_bone/snail_Spine3_bone/snail_Spine4_bone
+        weight: 1
+      - path: snail_Pelvis_bone/snail_Spine1_bone/snail_Spine2_bone/snail_Spine3_bone/snail_Spine4_bone/snail_Spine5_bone
+        weight: 1
+      - path: snail_Pelvis_bone/snail_Spine1_bone/snail_Spine2_bone/snail_Spine3_bone/snail_Spine4_bone/snail_Spine5_bone/snail_Spine6_bone
+        weight: 1
+      - path: snail_Pelvis_bone/snail_Spine1_bone/snail_Spine2_bone/snail_Spine3_bone/snail_Spine4_bone/snail_Spine5_bone/snail_Spine6_bone/snail_Spine7_bone
+        weight: 1
+      - path: snail_Pelvis_bone/snail_Spine1_bone/snail_Spine2_bone/snail_Spine3_bone/snail_Spine4_bone/snail_Spine5_bone/snail_Spine6_bone/snail_Spine7_bone/snail_Head_bone
+        weight: 1
+      - path: snail_Pelvis_bone/snail_Spine1_bone/snail_Spine2_bone/snail_Spine3_bone/snail_Spine4_bone/snail_Spine5_bone/snail_Spine6_bone/snail_Spine7_bone/snail_Head_bone/snail_Head-nub_bone
+        weight: 1
+      - path: snail_Pelvis_bone/snail_Spine1_bone/snail_Spine2_bone/snail_Spine3_bone/snail_Spine4_bone/snail_Spine5_bone/snail_Spine6_bone/snail_Spine7_bone/snail_Head_bone/snail_l_Tentacle1_bone
+        weight: 1
+      - path: snail_Pelvis_bone/snail_Spine1_bone/snail_Spine2_bone/snail_Spine3_bone/snail_Spine4_bone/snail_Spine5_bone/snail_Spine6_bone/snail_Spine7_bone/snail_Head_bone/snail_l_Tentacle1_bone/snail_l_Tentacle2_bone
+        weight: 1
+      - path: snail_Pelvis_bone/snail_Spine1_bone/snail_Spine2_bone/snail_Spine3_bone/snail_Spine4_bone/snail_Spine5_bone/snail_Spine6_bone/snail_Spine7_bone/snail_Head_bone/snail_l_Tentacle1_bone/snail_l_Tentacle2_bone/snail_l_Tentacle3_bone
+        weight: 1
+      - path: snail_Pelvis_bone/snail_Spine1_bone/snail_Spine2_bone/snail_Spine3_bone/snail_Spine4_bone/snail_Spine5_bone/snail_Spine6_bone/snail_Spine7_bone/snail_Head_bone/snail_l_Tentacle1_bone/snail_l_Tentacle2_bone/snail_l_Tentacle3_bone/snail_l_Tentacle4_bone
+        weight: 1
+      - path: snail_Pelvis_bone/snail_Spine1_bone/snail_Spine2_bone/snail_Spine3_bone/snail_Spine4_bone/snail_Spine5_bone/snail_Spine6_bone/snail_Spine7_bone/snail_Head_bone/snail_l_Tentacle1_bone/snail_l_Tentacle2_bone/snail_l_Tentacle3_bone/snail_l_Tentacle4_bone/snail_l_Tentacle5_bone
+        weight: 1
+      - path: snail_Pelvis_bone/snail_Spine1_bone/snail_Spine2_bone/snail_Spine3_bone/snail_Spine4_bone/snail_Spine5_bone/snail_Spine6_bone/snail_Spine7_bone/snail_Head_bone/snail_l_Tentacle1_bone/snail_l_Tentacle2_bone/snail_l_Tentacle3_bone/snail_l_Tentacle4_bone/snail_l_Tentacle5_bone/snail_l_Tentacle6_bone
+        weight: 1
+      - path: snail_Pelvis_bone/snail_Spine1_bone/snail_Spine2_bone/snail_Spine3_bone/snail_Spine4_bone/snail_Spine5_bone/snail_Spine6_bone/snail_Spine7_bone/snail_Head_bone/snail_l_Tentacle1_bone/snail_l_Tentacle2_bone/snail_l_Tentacle3_bone/snail_l_Tentacle4_bone/snail_l_Tentacle5_bone/snail_l_Tentacle6_bone/snail_l_Tentacle7_bone
+        weight: 1
+      - path: snail_Pelvis_bone/snail_Spine1_bone/snail_Spine2_bone/snail_Spine3_bone/snail_Spine4_bone/snail_Spine5_bone/snail_Spine6_bone/snail_Spine7_bone/snail_Head_bone/snail_l_Tentacle1_bone/snail_l_Tentacle2_bone/snail_l_Tentacle3_bone/snail_l_Tentacle4_bone/snail_l_Tentacle5_bone/snail_l_Tentacle6_bone/snail_l_Tentacle7_bone/snail_l_Tentacle-nub_bone
+        weight: 1
+      - path: snail_Pelvis_bone/snail_Spine1_bone/snail_Spine2_bone/snail_Spine3_bone/snail_Spine4_bone/snail_Spine5_bone/snail_Spine6_bone/snail_Spine7_bone/snail_Head_bone/snail_l_Tentacle1_bone/snail_l_Tentacle2_bone/snail_l_Tentacle3_bone/snail_l_Tentacle4_bone/snail_l_Tentacle5_bone/snail_l_Tentacle6_bone/snail_l_Tentacle7_bone/snail_l_Tentacle-nub_bone/snail_l_Eye_bone
+        weight: 1
+      - path: snail_Pelvis_bone/snail_Spine1_bone/snail_Spine2_bone/snail_Spine3_bone/snail_Spine4_bone/snail_Spine5_bone/snail_Spine6_bone/snail_Spine7_bone/snail_Head_bone/snail_l_Tentacle1_bone/snail_l_Tentacle2_bone/snail_l_Tentacle3_bone/snail_l_Tentacle4_bone/snail_l_Tentacle5_bone/snail_l_Tentacle6_bone/snail_l_Tentacle7_bone/snail_l_Tentacle-nub_bone/snail_l_Eye_bone/snail_l_Eye-nub_bone
+        weight: 1
+      - path: snail_Pelvis_bone/snail_Spine1_bone/snail_Spine2_bone/snail_Spine3_bone/snail_Spine4_bone/snail_Spine5_bone/snail_Spine6_bone/snail_Spine7_bone/snail_Head_bone/snail_l_Tentacle1_bone/snail_l_Tentacle2_bone/snail_l_Tentacle3_bone/snail_l_Tentacle4_bone/snail_l_Tentacle5_bone/snail_l_Tentacle6_bone/snail_l_Tentacle7_bone/snail_l_Tentacle-nub_bone/snail_l_EyelidLow_bone
+        weight: 1
+      - path: snail_Pelvis_bone/snail_Spine1_bone/snail_Spine2_bone/snail_Spine3_bone/snail_Spine4_bone/snail_Spine5_bone/snail_Spine6_bone/snail_Spine7_bone/snail_Head_bone/snail_l_Tentacle1_bone/snail_l_Tentacle2_bone/snail_l_Tentacle3_bone/snail_l_Tentacle4_bone/snail_l_Tentacle5_bone/snail_l_Tentacle6_bone/snail_l_Tentacle7_bone/snail_l_Tentacle-nub_bone/snail_l_EyelidLow_bone/snail_l_EyelidLow-nub_bone
+        weight: 1
+      - path: snail_Pelvis_bone/snail_Spine1_bone/snail_Spine2_bone/snail_Spine3_bone/snail_Spine4_bone/snail_Spine5_bone/snail_Spine6_bone/snail_Spine7_bone/snail_Head_bone/snail_l_Tentacle1_bone/snail_l_Tentacle2_bone/snail_l_Tentacle3_bone/snail_l_Tentacle4_bone/snail_l_Tentacle5_bone/snail_l_Tentacle6_bone/snail_l_Tentacle7_bone/snail_l_Tentacle-nub_bone/snail_l_EyelidUp_bone
+        weight: 1
+      - path: snail_Pelvis_bone/snail_Spine1_bone/snail_Spine2_bone/snail_Spine3_bone/snail_Spine4_bone/snail_Spine5_bone/snail_Spine6_bone/snail_Spine7_bone/snail_Head_bone/snail_l_Tentacle1_bone/snail_l_Tentacle2_bone/snail_l_Tentacle3_bone/snail_l_Tentacle4_bone/snail_l_Tentacle5_bone/snail_l_Tentacle6_bone/snail_l_Tentacle7_bone/snail_l_Tentacle-nub_bone/snail_l_EyelidUp_bone/snail_l_EyelidUp-nub_bone
+        weight: 1
+      - path: snail_Pelvis_bone/snail_Spine1_bone/snail_Spine2_bone/snail_Spine3_bone/snail_Spine4_bone/snail_Spine5_bone/snail_Spine6_bone/snail_Spine7_bone/snail_Head_bone/snail_r_Tentacle1_bone
+        weight: 1
+      - path: snail_Pelvis_bone/snail_Spine1_bone/snail_Spine2_bone/snail_Spine3_bone/snail_Spine4_bone/snail_Spine5_bone/snail_Spine6_bone/snail_Spine7_bone/snail_Head_bone/snail_r_Tentacle1_bone/snail_r_Tentacle2_bone
+        weight: 1
+      - path: snail_Pelvis_bone/snail_Spine1_bone/snail_Spine2_bone/snail_Spine3_bone/snail_Spine4_bone/snail_Spine5_bone/snail_Spine6_bone/snail_Spine7_bone/snail_Head_bone/snail_r_Tentacle1_bone/snail_r_Tentacle2_bone/snail_r_Tentacle3_bone
+        weight: 1
+      - path: snail_Pelvis_bone/snail_Spine1_bone/snail_Spine2_bone/snail_Spine3_bone/snail_Spine4_bone/snail_Spine5_bone/snail_Spine6_bone/snail_Spine7_bone/snail_Head_bone/snail_r_Tentacle1_bone/snail_r_Tentacle2_bone/snail_r_Tentacle3_bone/snail_r_Tentacle4_bone
+        weight: 1
+      - path: snail_Pelvis_bone/snail_Spine1_bone/snail_Spine2_bone/snail_Spine3_bone/snail_Spine4_bone/snail_Spine5_bone/snail_Spine6_bone/snail_Spine7_bone/snail_Head_bone/snail_r_Tentacle1_bone/snail_r_Tentacle2_bone/snail_r_Tentacle3_bone/snail_r_Tentacle4_bone/snail_r_Tentacle5_bone
+        weight: 1
+      - path: snail_Pelvis_bone/snail_Spine1_bone/snail_Spine2_bone/snail_Spine3_bone/snail_Spine4_bone/snail_Spine5_bone/snail_Spine6_bone/snail_Spine7_bone/snail_Head_bone/snail_r_Tentacle1_bone/snail_r_Tentacle2_bone/snail_r_Tentacle3_bone/snail_r_Tentacle4_bone/snail_r_Tentacle5_bone/snail_r_Tentacle6_bone
+        weight: 1
+      - path: snail_Pelvis_bone/snail_Spine1_bone/snail_Spine2_bone/snail_Spine3_bone/snail_Spine4_bone/snail_Spine5_bone/snail_Spine6_bone/snail_Spine7_bone/snail_Head_bone/snail_r_Tentacle1_bone/snail_r_Tentacle2_bone/snail_r_Tentacle3_bone/snail_r_Tentacle4_bone/snail_r_Tentacle5_bone/snail_r_Tentacle6_bone/snail_r_Tentacle7_bone
+        weight: 1
+      - path: snail_Pelvis_bone/snail_Spine1_bone/snail_Spine2_bone/snail_Spine3_bone/snail_Spine4_bone/snail_Spine5_bone/snail_Spine6_bone/snail_Spine7_bone/snail_Head_bone/snail_r_Tentacle1_bone/snail_r_Tentacle2_bone/snail_r_Tentacle3_bone/snail_r_Tentacle4_bone/snail_r_Tentacle5_bone/snail_r_Tentacle6_bone/snail_r_Tentacle7_bone/snail_r_Tentacle-nub_bone
+        weight: 1
+      - path: snail_Pelvis_bone/snail_Spine1_bone/snail_Spine2_bone/snail_Spine3_bone/snail_Spine4_bone/snail_Spine5_bone/snail_Spine6_bone/snail_Spine7_bone/snail_Head_bone/snail_r_Tentacle1_bone/snail_r_Tentacle2_bone/snail_r_Tentacle3_bone/snail_r_Tentacle4_bone/snail_r_Tentacle5_bone/snail_r_Tentacle6_bone/snail_r_Tentacle7_bone/snail_r_Tentacle-nub_bone/snail_r_Eye_bone
+        weight: 1
+      - path: snail_Pelvis_bone/snail_Spine1_bone/snail_Spine2_bone/snail_Spine3_bone/snail_Spine4_bone/snail_Spine5_bone/snail_Spine6_bone/snail_Spine7_bone/snail_Head_bone/snail_r_Tentacle1_bone/snail_r_Tentacle2_bone/snail_r_Tentacle3_bone/snail_r_Tentacle4_bone/snail_r_Tentacle5_bone/snail_r_Tentacle6_bone/snail_r_Tentacle7_bone/snail_r_Tentacle-nub_bone/snail_r_Eye_bone/snail_r_Eye-nub_bone
+        weight: 1
+      - path: snail_Pelvis_bone/snail_Spine1_bone/snail_Spine2_bone/snail_Spine3_bone/snail_Spine4_bone/snail_Spine5_bone/snail_Spine6_bone/snail_Spine7_bone/snail_Head_bone/snail_r_Tentacle1_bone/snail_r_Tentacle2_bone/snail_r_Tentacle3_bone/snail_r_Tentacle4_bone/snail_r_Tentacle5_bone/snail_r_Tentacle6_bone/snail_r_Tentacle7_bone/snail_r_Tentacle-nub_bone/snail_r_EyelidLow_bone
+        weight: 1
+      - path: snail_Pelvis_bone/snail_Spine1_bone/snail_Spine2_bone/snail_Spine3_bone/snail_Spine4_bone/snail_Spine5_bone/snail_Spine6_bone/snail_Spine7_bone/snail_Head_bone/snail_r_Tentacle1_bone/snail_r_Tentacle2_bone/snail_r_Tentacle3_bone/snail_r_Tentacle4_bone/snail_r_Tentacle5_bone/snail_r_Tentacle6_bone/snail_r_Tentacle7_bone/snail_r_Tentacle-nub_bone/snail_r_EyelidLow_bone/snail_r_EyelidLow-nub_bone
+        weight: 1
+      - path: snail_Pelvis_bone/snail_Spine1_bone/snail_Spine2_bone/snail_Spine3_bone/snail_Spine4_bone/snail_Spine5_bone/snail_Spine6_bone/snail_Spine7_bone/snail_Head_bone/snail_r_Tentacle1_bone/snail_r_Tentacle2_bone/snail_r_Tentacle3_bone/snail_r_Tentacle4_bone/snail_r_Tentacle5_bone/snail_r_Tentacle6_bone/snail_r_Tentacle7_bone/snail_r_Tentacle-nub_bone/snail_r_EyelidUp_bone
+        weight: 1
+      - path: snail_Pelvis_bone/snail_Spine1_bone/snail_Spine2_bone/snail_Spine3_bone/snail_Spine4_bone/snail_Spine5_bone/snail_Spine6_bone/snail_Spine7_bone/snail_Head_bone/snail_r_Tentacle1_bone/snail_r_Tentacle2_bone/snail_r_Tentacle3_bone/snail_r_Tentacle4_bone/snail_r_Tentacle5_bone/snail_r_Tentacle6_bone/snail_r_Tentacle7_bone/snail_r_Tentacle-nub_bone/snail_r_EyelidUp_bone/snail_r_EyelidUp-nub_bone
+        weight: 1
+      - path: snail_Pelvis_bone/snail_Tail_bone
+        weight: 1
+      - path: snail_Pelvis_bone/snail_Tail_bone/snail_Tail-nub_bone
+        weight: 1
+      maskType: 0
+      maskSource: {instanceID: 0}
+      additiveReferencePoseFrame: 0
+    isReadable: 1
+  meshes:
+    lODScreenPercentages: []
+    globalScale: 1
+    meshCompression: 0
+    addColliders: 0
+    importBlendShapes: 1
+    swapUVChannels: 0
+    generateSecondaryUV: 0
+    useFileUnits: 1
+    optimizeMeshForGPU: 1
+    keepQuads: 0
+    weldVertices: 1
+    secondaryUVAngleDistortion: 8
+    secondaryUVAreaDistortion: 15.000001
+    secondaryUVHardAngle: 88
+    secondaryUVPackMargin: 4
+    useFileScale: 1
+  tangentSpace:
+    normalSmoothAngle: 60
+    normalImportMode: 0
+    tangentImportMode: 3
+  importAnimation: 1
+  copyAvatar: 0
+  humanDescription:
+    human: []
+    skeleton: []
+    armTwist: 0.5
+    foreArmTwist: 0.5
+    upperLegTwist: 0.5
+    legTwist: 0.5
+    armStretch: 0.05
+    legStretch: 0.05
+    feetSpacing: 0
+    rootMotionBoneName: snail_Main_ctrl
+    hasTranslationDoF: 0
+  lastHumanDescriptionAvatarSource: {instanceID: 0}
+  animationType: 2
+  humanoidOversampling: 1
+  additionalBone: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

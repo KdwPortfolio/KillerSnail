@@ -4,8 +4,10 @@ using UnityEngine;
 
 public class TrailManager : MonoBehaviour
 {
-    [SerializeField] KillerSnailController snailController;
+    KillerSnailController snailController;
+
     [SerializeField] SnailTrail trailPrefab;
+
     [SerializeField] int poolSize = 65;
     float spawnDelay = 2f;
     float spawnTimer = 0f;
@@ -14,6 +16,8 @@ public class TrailManager : MonoBehaviour
 
     void Start()
     {
+        snailController = gameObject.GetComponentInParent<KillerSnailController>();
+
         for (int i = 0; i < poolSize; i++)
         {
             SnailTrail trail = Instantiate(trailPrefab);

@@ -9,9 +9,12 @@ public class PlayerController : MonoBehaviour
 
     ItemType selectedItem = ItemType.Salt;
 
+    [SerializeField] Transform cameraTransform;
     [SerializeField] Transform throwTransform;
     [SerializeField] Transform snailTransform;
-    Vector3 lastMoveDirection = Vector3.forward;
+
+    [SerializeField] float maxAimRange = 50f;
+    [SerializeField] LayerMask aimRayerMask;
 
     [SerializeField] float fatigue;
     [SerializeField] float fatigueIncreaseRate = 2f;
@@ -59,8 +62,7 @@ public class PlayerController : MonoBehaviour
         }
         else
         {
-            SelectItem();
-            Move();
+            SelectItem();        
             AddFatigue();
             KillItem();
 
@@ -83,6 +85,11 @@ public class PlayerController : MonoBehaviour
         }
     }
 
+    void FixedUpdate()
+    {
+        Move();
+    }
+
     void Move()
     {
         if (isExhausted || isSleeping || snailKill.IsFocusing)
@@ -91,15 +98,12 @@ public class PlayerController : MonoBehaviour
         x = Input.GetAxis("Horizontal");
         z = Input.GetAxis("Vertical");
 
-        Vector3 inputDir = new Vector3(x, 0, z);
-        if (inputDir.sqrMagnitude > 0.01f)
-        {
-            lastMoveDirection = inputDir.normalized;
-            transform.forward = lastMoveDirection;
-        }
+        Vector3 inputDir = (transform.right * x + transform.forward * z).normalized;
 
         float speed = isSlowed ? moveSpeed * slowMultiplier : moveSpeed;
-        rb.velocity = inputDir * speed;
+
+        Vector3 vel = inputDir * speed;
+        rb.velocity = new Vector3(vel.x, rb.velocity.y, vel.z);
 
         if (Input.GetKeyDown(KeyCode.Mouse0))
         {
@@ -144,13 +148,32 @@ public class PlayerController : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.Alpha3)) selectedItem = ItemType.Alcohol;
     }
 
+    Vector3 GetAimDirection()
+    {
+        Vector3 rayPos = cameraTransform.position;
+        Vector3 rayDir = cameraTransform.forward;
+
+        Vector3 targetPos;
+        if (Physics.Raycast(rayPos, rayDir, out RaycastHit hit, maxAimRange, aimRayerMask))
+        {
+            targetPos = hit.point;
+        }
+        else
+        {
+            targetPos = rayPos + rayDir * maxAimRange;
+        }
+
+        return (targetPos - throwTransform.position).normalized;
+    }
+
     void ThrowItem(ItemType item)
     {
         if (!inventory.isHaving(item))
             return;
 
+        Vector3 aimDir = GetAimDirection();
         Item selectedItem = Instantiate(itemPrefab, throwTransform.position, Quaternion.identity);
-        selectedItem.Throw(lastMoveDirection, item);
+        selectedItem.Throw(aimDir, item);
         inventory.ItemUse(item);
     }
 

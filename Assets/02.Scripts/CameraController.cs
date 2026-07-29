@@ -3,12 +3,28 @@ using UnityEngine;
 public class CameraController : MonoBehaviour
 {
     [SerializeField] Transform playerTransform;
-    [SerializeField] Vector3 offset = new Vector3(0, 5f, -10f);
 
-    void LateUpdate()
+    [SerializeField] float pointerSpeed = 2f;
+    [SerializeField] float minPitch = -75f;
+    [SerializeField] float maxPitch = 75f;
+
+    float pitch;
+
+    void Start()
     {
-        Vector3 newPos = playerTransform.position + offset;
-        transform.position = newPos;
-        transform.LookAt(playerTransform);
+        Cursor.lockState = CursorLockMode.Locked;
+        Cursor.visible = false;
+    }
+
+    void Update()
+    {
+        float mouseX = Input.GetAxis("Mouse X") * pointerSpeed;
+        float mouseY = Input.GetAxis("Mouse Y") * pointerSpeed;
+
+        playerTransform.Rotate(Vector3.up * mouseX);
+
+        pitch -= mouseY;
+        pitch = Mathf.Clamp(pitch, minPitch, maxPitch);
+        transform.localRotation = Quaternion.Euler(pitch, 0f, 0f);
     }
 }

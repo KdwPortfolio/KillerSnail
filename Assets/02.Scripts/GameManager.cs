@@ -20,7 +20,7 @@ public class GameManager : MonoBehaviour
 
     void Update()
     {
-        if (isGameOver && Input.GetKeyDown(KeyCode.R))
+        if ((isGameOver || isVictory) && Input.GetKeyDown(KeyCode.R))
         {
             Time.timeScale = 1f;
             SceneManager.LoadScene("GameScene");
@@ -29,6 +29,9 @@ public class GameManager : MonoBehaviour
 
     public void GameOver()
     {
+        if (isGameOver || isVictory)
+            return;
+
         Time.timeScale = 0f;
         isGameOver = true;
         Debug.Log("게임 오버 (R로 재시작)");

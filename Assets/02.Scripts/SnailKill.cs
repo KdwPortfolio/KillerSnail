@@ -6,7 +6,7 @@ public class SnailKill : MonoBehaviour
     bool isFocusing;
     public bool IsFocusing => isFocusing;
     public bool CanUse(SnailState snailState, bool hasItem)
-        => snailState == SnailState.Cracked && hasItem;
+        => snailState == SnailState.Roll && hasItem;
 
     void Update()
     {
